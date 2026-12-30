@@ -237,7 +237,7 @@ $('#file').onchange=async e=>{
   }catch(err){alert('ফাইলটি সঠিক ব্যাকআপ নয়')}
 };
 
-const TABS={home:['🏠','হোম',home],costs:['💰','খরচ',costs],map:['🗺️','ম্যাপ',maps],diary:['📔','ডায়েরি',diary],phone:['📞','ফোনবুক',phone]};
+const TABS={home:['🏠','হোম',home],costs:['💰','খরচ',costs],map:['🗺️','ম্যাপ',maps],diary:['📔','ডায়েরি',diary],phone:['📞','ফোনবুক',phone],prayer:['🕌','নামাজ',()=>prayerPage()]};
 function render(){
   const t=trip();db.cur=t.id;
   $('#tripSel').innerHTML=db.trips.map(x=>`<option value="${esc(x.id)}" ${x.id===t.id?'selected':''}>${esc(x.name)}</option>`).join('');
