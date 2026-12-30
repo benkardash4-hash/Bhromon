@@ -130,7 +130,7 @@ const DUA=[
 function prayerPage(){
   const date=dhakaDate(Date.now()),t=times(date),[name]=place();
   setTimeout(()=>{tickClock();drawStatus()});
-  return `<div class="card" style="text-align:center"><div class="mute" id="pdate" data-d="${date}">${new Date(date+'T12:00:00+06:00').toLocaleDateString('bn-BD',{timeZone:'Asia/Dhaka',weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
+  return `<div class="card" style="text-align:center"><div class="mute" id="pdate" data-d="${date}">${new Date(date+'T12:00:00+06:00').toLocaleDateString('bn-BD',{timeZone:'Asia/Dhaka',weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div><div class="mute">${banglaDate(date)} · ${hijriDate(date)}</div>
   <div style="font-size:34px;font-weight:700" id="clock"></div><div id="next"></div></div>
   <div class="card"><label>জেলা<select id="city">${P.gps?'<option selected>আমার অবস্থান (GPS)</option>':''}${DIST.map(d=>`<option ${d[0]===name?'selected':''}>${d[0]}</option>`).join('')}</select></label>
   <button class="sec" data-p="gps">📍 আমার অবস্থান ব্যবহার করুন</button></div>
